@@ -1,4 +1,4 @@
-import { Body, Controller, Get, Post } from "@nestjs/common"
+import { Body, Controller, Get, Post, Query } from "@nestjs/common"
 import { ExampleService } from "./example.service";
 import { CreateNameDto } from "./dto/name.dto";
 
@@ -12,14 +12,8 @@ export class ExampleController{
         return this.exampleService.getNames();
     }
 
-    // todo use DTO and validation
-    @Post("new")
-    addName(@Body() dto: CreateNameDto){
-        return dto;
-    }
-
     @Post()
-    createName(){
-        return this.exampleService.createName();
+    createName(name: CreateNameDto){
+        return this.exampleService.createName(name);
     }
 }
