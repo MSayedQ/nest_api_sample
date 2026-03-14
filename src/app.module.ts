@@ -15,7 +15,7 @@ import { ExampleModule } from './examples/example.module';
     PrismaModule,
     AuthModule,
     TodosModule,
-    ExampleModule
+    ExampleModule,
   ],
   controllers: [AppController],
   providers: [
