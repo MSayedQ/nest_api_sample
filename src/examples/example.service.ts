@@ -3,9 +3,9 @@ import { PrismaService } from "src/prisma/prisma.service";
 import { CreateNameDto } from "./dto/name.dto";
 
 @Injectable()
-export class ExampleService{
-    constructor(private prisma: PrismaService){}
-     getNames(){
+export class ExampleService {
+  constructor(private prisma: PrismaService) {}
+  getNames() {
         return this.prisma.name.findMany({});
     }
 
