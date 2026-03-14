@@ -6,7 +6,7 @@ import { CreateNameDto } from "./dto/name.dto";
 export class ExampleService{
     constructor(private prisma: PrismaService){}
      getNames(){
-        return this.prisma.name.findMany;
+        return this.prisma.name.findMany({});
     }
 
     createName(nameData: CreateNameDto){

@@ -13,7 +13,7 @@ export class ExampleController{
     }
 
     @Post()
-    createName(name: CreateNameDto){
+    createName(@Body() name: CreateNameDto){
         return this.exampleService.createName(name);
     }
 }
