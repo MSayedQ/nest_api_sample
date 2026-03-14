@@ -1,6 +1,6 @@
-import { IsString } from "class-validator";
+import { IsString } from 'class-validator';
 
-export class CreateNameDto{
-    @IsString()
-    name: string;
+export class CreateNameDto {
+  @IsString()
+  name: string;
 }

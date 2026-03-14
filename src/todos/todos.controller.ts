@@ -22,26 +22,17 @@ export class TodosController {
   constructor(private todosService: TodosService) {}
 
   @Post()
-  create(
-    @CurrentUser('sub') userId: string,
-    @Body() dto: CreateTodoDto,
-  ) {
+  create(@CurrentUser('sub') userId: string, @Body() dto: CreateTodoDto) {
     return this.todosService.create(userId, dto);
   }
 
   @Get()
-  findAll(
-    @CurrentUser('sub') userId: string,
-    @Query() query: TodoQueryDto,
-  ) {
+  findAll(@CurrentUser('sub') userId: string, @Query() query: TodoQueryDto) {
     return this.todosService.findAll(userId, query);
   }
 
   @Get(':id')
-  findOne(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  findOne(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.todosService.findOne(userId, id);
   }
 
@@ -55,10 +46,7 @@ export class TodosController {
   }
 
   @Delete(':id')
-  remove(
-    @CurrentUser('sub') userId: string,
-    @Param('id') id: string,
-  ) {
+  remove(@CurrentUser('sub') userId: string, @Param('id') id: string) {
     return this.todosService.remove(userId, id);
   }
 }
